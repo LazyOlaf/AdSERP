@@ -1,0 +1,29 @@
+# Environments
+.venv/
+__pycache__/
+*.pyc
+
+# Large/raw dataset payloads
+raw/
+extracted/
+mouse_overlays/
+
+# Heavy generated artifacts
+processed/patch_events_long.csv
+processed/patch_events_agg.csv
+processed/patch_grid.csv
+processed_smoketest/patch_events_long.csv
+processed_smoketest/patch_events_agg.csv
+processed_smoketest/patch_grid.csv
+processed/*.pt
+processed/**/*.pt
+processed/**/*.bin
+processed/**/*.safetensors
+processed/**/*.ckpt
+processed/cogagent_model*/
+processed/cogagent_model_vit*/
+
+# Optional outputs that can be regenerated
+*.zip
+*.tar
+*.tar.gz

@@ -1,0 +1,9 @@
+{
+  "rows": 2436,
+  "records": 30,
+  "train_rows": 2436,
+  "val_rows": 0,
+  "test_rows": 0,
+  "output_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/training_labels_patch_load.smoketest.csv",
+  "sha256": "9e3b7758a36a1e92e564cc6edfb4e7b0f81d9fe647246cb10012fdd82666f375"
+}

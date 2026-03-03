@@ -1,0 +1,13 @@
+{
+  "split": "train",
+  "rows": 2436,
+  "records": 30,
+  "outputs": [
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines_smoketrain/equal_weight_patch.train.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines_smoketrain/equal_weight_global.train.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines_smoketrain/learned_linear_patch.train.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines_smoketrain/learned_linear_global.train.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines_smoketrain/center_bias_patch.train.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines_smoketrain/center_bias_global.train.csv"
+  ]
+}

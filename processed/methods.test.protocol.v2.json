@@ -1,0 +1,47 @@
+[
+  {
+    "name": "equal_weight",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/equal_weight_patch.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/equal_weight_global.test.csv"
+  },
+  {
+    "name": "learned_linear",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/learned_linear_patch.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/learned_linear_global.test.csv"
+  },
+  {
+    "name": "saliency_only",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/saliency_only_patch.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/saliency_only_global.test.csv"
+  },
+  {
+    "name": "click_density_only",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/click_density_only_patch.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/click_density_only_global.test.csv"
+  },
+  {
+    "name": "pupil_only",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/pupil_only_patch.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/pupil_only_global.test.csv"
+  },
+  {
+    "name": "split_attention_only",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/split_attention_only_patch.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/split_attention_only_global.test.csv"
+  },
+  {
+    "name": "mouse_only",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/mouse_only_patch.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/mouse_only_global.test.csv"
+  },
+  {
+    "name": "cogagent_tiny",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model/pred_patch_scores.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model/pred_global_scores.test.csv"
+  },
+  {
+    "name": "cogagent_vit",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model_vit_template/pred_patch_scores.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model_vit_template/pred_global_scores.test.csv"
+  }
+]

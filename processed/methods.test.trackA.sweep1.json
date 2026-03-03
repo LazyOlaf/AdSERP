@@ -1,0 +1,8 @@
+[
+  {"name":"equal_weight","patch_csv":"/home/faria-ahmed/BadUI/AdSERP/processed/baselines/equal_weight_patch.test.csv","global_csv":"/home/faria-ahmed/BadUI/AdSERP/processed/baselines/equal_weight_global.test.csv"},
+  {"name":"learned_linear","patch_csv":"/home/faria-ahmed/BadUI/AdSERP/processed/baselines/learned_linear_patch.test.csv","global_csv":"/home/faria-ahmed/BadUI/AdSERP/processed/baselines/learned_linear_global.test.csv"},
+  {"name":"cogagent_vit_trackA_v1","patch_csv":"/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model_vit_trackA_v1/pred_patch_scores.test.csv","global_csv":"/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model_vit_trackA_v1/pred_global_scores.test.csv"},
+  {"name":"cogagent_vit_trackA_c1","patch_csv":"/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model_vit_trackA_c1/pred_patch_scores.test.csv","global_csv":"/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model_vit_trackA_c1/pred_global_scores.test.csv"},
+  {"name":"cogagent_vit_trackA_c2","patch_csv":"/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model_vit_trackA_c2/pred_patch_scores.test.csv","global_csv":"/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model_vit_trackA_c2/pred_global_scores.test.csv"},
+  {"name":"cogagent_vit_trackA_c3","patch_csv":"/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model_vit_trackA_c3/pred_patch_scores.test.csv","global_csv":"/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model_vit_trackA_c3/pred_global_scores.test.csv"}
+]

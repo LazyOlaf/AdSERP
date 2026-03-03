@@ -1,0 +1,15 @@
+{
+  "rows": 239971,
+  "records": 2776,
+  "template_families": 60,
+  "split_mode": "template",
+  "train_rows": 157174,
+  "val_rows": 51382,
+  "test_rows": 31415,
+  "train_families": 39,
+  "val_families": 13,
+  "test_families": 8,
+  "empirical_target_mode": "behavior_primitives_v2",
+  "output_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/training_labels_patch_load.csv",
+  "sha256": "a5f0f11bcaf5ae21ff00ffcad4c1a291e87e826888437df1d9ad6ba96220f1e3"
+}

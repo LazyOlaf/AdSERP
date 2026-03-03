@@ -1,0 +1,17 @@
+[
+  {
+    "name": "equal_weight",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines_smoketest/equal_weight_patch.all.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines_smoketest/equal_weight_global.all.csv"
+  },
+  {
+    "name": "learned_linear",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines_smoketest/learned_linear_patch.all.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines_smoketest/learned_linear_global.all.csv"
+  },
+  {
+    "name": "center_bias",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines_smoketest/center_bias_patch.all.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines_smoketest/center_bias_global.all.csv"
+  }
+]

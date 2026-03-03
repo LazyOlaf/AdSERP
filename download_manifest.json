@@ -1,0 +1,78 @@
+{
+  "record_id": 15236546,
+  "title": "A Versatile Dataset of Mouse and Eye Movements on Search Engine Results Pages",
+  "doi": "10.1145/3726302.3730325",
+  "files": [
+    {
+      "key": "secreen-recordings.zip",
+      "status": "skipped_not_included"
+    },
+    {
+      "key": "trial-metadata.zip",
+      "url": "https://zenodo.org/api/records/15236546/files/trial-metadata.zip/content",
+      "local_path": "/home/faria-ahmed/BadUI/AdSERP/raw/trial-metadata.zip",
+      "size": 1553453,
+      "is_zip": true,
+      "status": "downloaded_and_extracted",
+      "extract_dir": "/home/faria-ahmed/BadUI/AdSERP/extracted/trial-metadata"
+    },
+    {
+      "key": "mousemovements-visualizations.zip",
+      "status": "skipped_not_included"
+    },
+    {
+      "key": "serps.zip",
+      "url": "https://zenodo.org/api/records/15236546/files/serps.zip/content",
+      "local_path": "/home/faria-ahmed/BadUI/AdSERP/raw/serps.zip",
+      "size": 534871341,
+      "is_zip": true,
+      "status": "downloaded_and_extracted",
+      "extract_dir": "/home/faria-ahmed/BadUI/AdSERP/extracted/serps"
+    },
+    {
+      "key": "mouse-movement-data.zip",
+      "url": "https://zenodo.org/api/records/15236546/files/mouse-movement-data.zip/content",
+      "local_path": "/home/faria-ahmed/BadUI/AdSERP/raw/mouse-movement-data.zip",
+      "size": 10133960,
+      "is_zip": true,
+      "status": "downloaded_and_extracted",
+      "extract_dir": "/home/faria-ahmed/BadUI/AdSERP/extracted/mouse-movement-data"
+    },
+    {
+      "key": "ad-boundary-data.zip",
+      "url": "https://zenodo.org/api/records/15236546/files/ad-boundary-data.zip/content",
+      "local_path": "/home/faria-ahmed/BadUI/AdSERP/raw/ad-boundary-data.zip",
+      "size": 969711,
+      "is_zip": true,
+      "status": "downloaded_and_extracted",
+      "extract_dir": "/home/faria-ahmed/BadUI/AdSERP/extracted/ad-boundary-data"
+    },
+    {
+      "key": "pupil-data.zip",
+      "url": "https://zenodo.org/api/records/15236546/files/pupil-data.zip/content",
+      "local_path": "/home/faria-ahmed/BadUI/AdSERP/raw/pupil-data.zip",
+      "size": 129080734,
+      "is_zip": true,
+      "status": "downloaded_and_extracted",
+      "extract_dir": "/home/faria-ahmed/BadUI/AdSERP/extracted/pupil-data"
+    },
+    {
+      "key": "full-page-screenshots.zip",
+      "url": "https://zenodo.org/api/records/15236546/files/full-page-screenshots.zip/content",
+      "local_path": "/home/faria-ahmed/BadUI/AdSERP/raw/full-page-screenshots.zip",
+      "size": 2075335028,
+      "is_zip": true,
+      "status": "downloaded_and_extracted",
+      "extract_dir": "/home/faria-ahmed/BadUI/AdSERP/extracted/full-page-screenshots"
+    },
+    {
+      "key": "fixation-data.zip",
+      "url": "https://zenodo.org/api/records/15236546/files/fixation-data.zip/content",
+      "local_path": "/home/faria-ahmed/BadUI/AdSERP/raw/fixation-data.zip",
+      "size": 2891344,
+      "is_zip": true,
+      "status": "downloaded_and_extracted",
+      "extract_dir": "/home/faria-ahmed/BadUI/AdSERP/extracted/fixation-data"
+    }
+  ]
+}

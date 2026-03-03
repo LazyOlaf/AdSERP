@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "target_name": "load_patch",
+  "weight_mode": "learned_from_data",
+  "initial_weight_policy": "equal_weights_neutral_prior",
+  "normalization": {
+    "feature_standardization": "zscore_within_record",
+    "target_scaling": "minmax_within_record_0_1"
+  },
+  "features": [
+    {
+      "id": "split_attention_transition_load",
+      "weight": 0.125,
+      "tier": 1,
+      "description": "Distance-weighted bidirectional transitions between linked regions/patches"
+    },
+    {
+      "id": "gaze_regression_revisit_pressure",
+      "weight": 0.125,
+      "tier": 1,
+      "description": "Backtracking and revisit density from fixation transitions"
+    },
+    {
+      "id": "pupil_workload_elevation",
+      "weight": 0.125,
+      "tier": 1,
+      "description": "Baseline-adjusted pupil dilation distributed to patches by fixation share"
+    },
+    {
+      "id": "mouse_hesitation_submovement_density",
+      "weight": 0.125,
+      "tier": 1,
+      "description": "Latency to commitment plus micro-corrections and stop-go bursts near patch"
+    },
+    {
+      "id": "local_path_inefficiency",
+      "weight": 0.125,
+      "tier": 2,
+      "description": "Observed cursor path length over shortest plausible path through patch"
+    },
+    {
+      "id": "fixation_dwell_outlier_load",
+      "weight": 0.125,
+      "tier": 2,
+      "description": "Long-fixation burden indicator per patch"
+    },
+    {
+      "id": "transition_entropy",
+      "weight": 0.125,
+      "tier": 2,
+      "description": "Outgoing transition entropy from patch"
+    },
+    {
+      "id": "early_distractor_capture",
+      "weight": 0.125,
+      "tier": 2,
+      "description": "Early attention mass on likely distractor patches"
+    }
+  ],
+  "formula": "load_patch = sum_i(weight_i * z(feature_i))",
+  "notes": [
+    "All feature values are computed per (record_id, patch_id).",
+    "Weights in this file are neutral initialization only.",
+    "Final production weights must be learned on training data and frozen after holdout-template validation.",
+    "Use non-negative constrained fitting with sum(weights)=1."
+  ]
+}

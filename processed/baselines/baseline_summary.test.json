@@ -1,0 +1,24 @@
+{
+  "split": "test",
+  "rows": 31415,
+  "records": 370,
+  "click_density_source": "mouse_hits",
+  "outputs": [
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/equal_weight_patch.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/equal_weight_global.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/learned_linear_patch.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/learned_linear_global.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/saliency_only_patch.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/saliency_only_global.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/center_bias_patch.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/center_bias_global.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/click_density_only_patch.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/click_density_only_global.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/split_attention_only_patch.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/split_attention_only_global.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/pupil_only_patch.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/pupil_only_global.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/mouse_only_patch.test.csv",
+    "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/mouse_only_global.test.csv"
+  ]
+}

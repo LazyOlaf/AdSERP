@@ -1,0 +1,22 @@
+[
+  {
+    "name": "equal_weight",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/equal_weight_patch.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/equal_weight_global.test.csv"
+  },
+  {
+    "name": "learned_linear",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/learned_linear_patch.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/learned_linear_global.test.csv"
+  },
+  {
+    "name": "center_bias",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/center_bias_patch.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/baselines/center_bias_global.test.csv"
+  },
+  {
+    "name": "cogagent_model",
+    "patch_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model/pred_patch_scores.test.csv",
+    "global_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/cogagent_model/pred_global_scores.test.csv"
+  }
+]

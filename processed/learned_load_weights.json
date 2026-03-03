@@ -1,0 +1,38 @@
+{
+  "weight_mode": "learned_from_data",
+  "constraints": [
+    "w_i>=0",
+    "sum(w_i)=1"
+  ],
+  "feature_order": [
+    "split_attention_transition_load",
+    "gaze_regression_revisit_pressure",
+    "pupil_workload_elevation",
+    "mouse_hesitation_submovement_density",
+    "local_path_inefficiency",
+    "fixation_dwell_outlier_load",
+    "transition_entropy",
+    "early_distractor_capture"
+  ],
+  "weights": {
+    "split_attention_transition_load": 0.20405998243903128,
+    "gaze_regression_revisit_pressure": 0.14746861140187237,
+    "pupil_workload_elevation": 0.08772452705308999,
+    "mouse_hesitation_submovement_density": 0.2221042980236823,
+    "local_path_inefficiency": 0.08396271714100013,
+    "fixation_dwell_outlier_load": 0.1547935502750854,
+    "transition_entropy": 0.0,
+    "early_distractor_capture": 0.09988631366623854
+  },
+  "metrics": {
+    "train_mse": 0.12172663801526047,
+    "val_mse": 0.12253642555644978,
+    "n_train": 157174,
+    "n_val": 51382
+  },
+  "optimizer": {
+    "method": "projected_gradient_descent_simplex",
+    "steps": 2000,
+    "learning_rate": 0.05
+  }
+}

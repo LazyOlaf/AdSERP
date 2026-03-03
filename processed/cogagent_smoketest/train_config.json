@@ -1,0 +1,13 @@
+{
+  "labels_csv": "/home/faria-ahmed/BadUI/AdSERP/processed/training_labels_patch_load.smoketest.csv",
+  "epochs": 1,
+  "batch_size": 4,
+  "lr": 0.001,
+  "image_size": 256,
+  "w_heat": 1.0,
+  "w_global": 0.1,
+  "patch_rows": 44,
+  "patch_cols": 20,
+  "backbone_id": "",
+  "resolved_backbone": "tiny_cnn"
+}

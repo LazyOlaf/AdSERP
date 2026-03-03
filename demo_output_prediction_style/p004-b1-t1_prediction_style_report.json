@@ -1,0 +1,14 @@
+{
+  "global_friction_score_0_100": 35.930700918779436,
+  "top_patch_count_used": 8,
+  "pattern_contribution_percent": {
+    "split_attention_transition_load": 12.97570987049502,
+    "gaze_regression_revisit_pressure": 14.58560826348487,
+    "pupil_workload_elevation": 0.0,
+    "mouse_hesitation_submovement_density": 21.43684636194988,
+    "local_path_inefficiency": 25.85436500294305,
+    "fixation_dwell_outlier_load": 9.172009849071506,
+    "transition_entropy": 15.975460652055672,
+    "early_distractor_capture": 0.0
+  }
+}

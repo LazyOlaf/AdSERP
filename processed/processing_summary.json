@@ -1,0 +1,17 @@
+{
+  "dataset_root": "/home/faria-ahmed/BadUI/AdSERP/extracted",
+  "output_dir": "/home/faria-ahmed/BadUI/AdSERP/processed",
+  "num_csv_files_scanned": 8328,
+  "num_images_scanned": 2780,
+  "num_images_readable": 2776,
+  "num_event_rows": 1403673,
+  "num_patch_rows": 257180,
+  "num_grid_rows": 239971,
+  "patch_width_px": 64,
+  "patch_height_px": 64,
+  "fallback_viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "note": "Patch size is configurable for CogAgent later. Current export keeps normalized coordinates + patch ids."
+}
