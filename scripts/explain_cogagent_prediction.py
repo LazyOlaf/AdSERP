@@ -101,14 +101,31 @@ def _build_model(nn, torch, patch_rows: int, patch_cols: int, backbone_name: str
                 h = h[:, : s * s, :]
             return h.transpose(1, 2).reshape(b, c, s, s)
 
-        def forward(self, x):
-            out = self.model(pixel_values=x, output_hidden_states=True, interpolate_pos_encoding=True)
+        def _extract_tokens(self, out):
             if hasattr(out, "last_hidden_state") and out.last_hidden_state is not None:
-                tok = out.last_hidden_state
-            elif isinstance(out, (tuple, list)) and len(out) > 0:
-                tok = out[0]
-            else:
-                raise RuntimeError("Backbone output missing hidden state.")
+                return out.last_hidden_state
+            vision_out = getattr(out, "vision_model_output", None)
+            if vision_out is not None and hasattr(vision_out, "last_hidden_state") and vision_out.last_hidden_state is not None:
+                return vision_out.last_hidden_state
+            if isinstance(out, dict):
+                for key in ("last_hidden_state", "image_hidden_states", "hidden_states"):
+                    tok = out.get(key)
+                    if tok is not None and getattr(tok, "ndim", 0) == 3:
+                        return tok
+            if isinstance(out, (tuple, list)) and len(out) > 0 and getattr(out[0], "ndim", 0) == 3:
+                return out[0]
+            raise RuntimeError("Backbone output missing hidden state.")
+
+        def _forward_model(self, x):
+            kwargs = {"pixel_values": x, "output_hidden_states": True}
+            try:
+                return self.model(interpolate_pos_encoding=True, **kwargs)
+            except TypeError:
+                return self.model(**kwargs)
+
+        def forward(self, x):
+            out = self._forward_model(x)
+            tok = self._extract_tokens(out)
             return self._to_spatial(tok)
 
     class Predictor(nn.Module):
