@@ -118,6 +118,12 @@ def _build_model(nn, torch, patch_rows: int, patch_cols: int, backbone_name: str
 
         def _forward_model(self, x):
             kwargs = {"pixel_values": x, "output_hidden_states": True}
+            vision_only = getattr(self.model, "vision_model", None)
+            if vision_only is not None:
+                try:
+                    return vision_only(interpolate_pos_encoding=True, **kwargs)
+                except TypeError:
+                    return vision_only(**kwargs)
             try:
                 return self.model(interpolate_pos_encoding=True, **kwargs)
             except TypeError:
