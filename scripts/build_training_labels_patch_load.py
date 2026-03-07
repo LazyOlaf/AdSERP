@@ -86,8 +86,48 @@ def _load_record_meta(patch_grid: pd.DataFrame, split_mode: str) -> pd.DataFrame
     return meta
 
 
-def _compute_transition_features(long_gaze: pd.DataFrame, patch_centers: pd.DataFrame) -> pd.DataFrame:
-    """From gaze event sequences, compute split-attention, revisits, entropy."""
+def _behavior_related_pairs_from_seq(seq: np.ndarray) -> set[tuple[int, int]]:
+    trans_counts: dict[tuple[int, int], int] = {}
+    for a, b in zip(seq[:-1], seq[1:]):
+        a_i = int(a)
+        b_i = int(b)
+        if a_i == b_i:
+            continue
+        key = (a_i, b_i)
+        trans_counts[key] = trans_counts.get(key, 0) + 1
+    related_pairs: set[tuple[int, int]] = set()
+    for (a_i, b_i), c_ab in trans_counts.items():
+        c_ba = trans_counts.get((b_i, a_i), 0)
+        if c_ab > 0 and c_ba > 0:
+            related_pairs.add((a_i, b_i))
+            related_pairs.add((b_i, a_i))
+    return related_pairs
+
+
+def _load_content_related_pairs(path: Path) -> dict[str, set[tuple[int, int]]]:
+    if not path.exists():
+        return {}
+    df = pd.read_csv(path)
+    need = {"record_id", "patch_a", "patch_b"}
+    if not need.issubset(set(df.columns)):
+        raise ValueError(f"Content relations CSV missing required columns: {sorted(need)}")
+    out: dict[str, set[tuple[int, int]]] = {}
+    for row in df.itertuples(index=False):
+        rid = str(getattr(row, "record_id"))
+        a = int(getattr(row, "patch_a"))
+        b = int(getattr(row, "patch_b"))
+        out.setdefault(rid, set()).add((a, b))
+        out.setdefault(rid, set()).add((b, a))
+    return out
+
+
+def _compute_transition_features(
+    long_gaze: pd.DataFrame,
+    patch_centers: pd.DataFrame,
+    relation_source: str,
+    content_related_pairs: dict[str, set[tuple[int, int]]] | None = None,
+) -> pd.DataFrame:
+    """From gaze sequences, compute split-attention, non-related-loop revisits, and transition entropy."""
     center_map = patch_centers.set_index(["record_id", "patch_id"])[["patch_row", "patch_col"]]
     rows = []
 
@@ -97,31 +137,56 @@ def _compute_transition_features(long_gaze: pd.DataFrame, patch_centers: pd.Data
         if seq.size == 0:
             continue
 
+        if relation_source == "content":
+            related_pairs = (content_related_pairs or {}).get(str(rid), set())
+        else:
+            related_pairs = _behavior_related_pairs_from_seq(seq)
+
         seen = set()
         revisit = {}
         out_counts: dict[int, dict[int, int]] = {}
         split_load = {}
+        history: list[int] = []
 
         prev = None
         for p in seq:
+            jump_dist = 0.0
+            if prev is not None and prev != p:
+                try:
+                    a = center_map.loc[(rid, prev)]
+                    b = center_map.loc[(rid, p)]
+                    jump_dist = float(
+                        np.hypot(float(a["patch_row"]) - float(b["patch_row"]), float(a["patch_col"]) - float(b["patch_col"]))
+                    )
+                except KeyError:
+                    jump_dist = 0.0
+
             if p in seen:
-                revisit[p] = revisit.get(p, 0) + 1
+                # Exclude short closed loops only when the loop is over related patches:
+                # A-B-A or A-B-C-A with bidirectional transition evidence.
+                looped_revisit = False
+                if len(history) >= 2 and history[-2] == p:
+                    b = int(history[-1])
+                    a = int(p)
+                    looped_revisit = (a, b) in related_pairs
+                elif len(history) >= 3 and history[-3] == p:
+                    a = int(p)
+                    b = int(history[-2])
+                    c = int(history[-1])
+                    looped_revisit = ((a, b) in related_pairs and (b, c) in related_pairs) or (
+                        (a, c) in related_pairs and (c, b) in related_pairs
+                    )
+                if not looped_revisit:
+                    revisit[p] = revisit.get(p, 0) + 1
             else:
                 seen.add(p)
             if prev is not None and prev != p:
                 d = out_counts.setdefault(prev, {})
                 d[p] = d.get(p, 0) + 1
-
-                split_dist = 0.0
-                try:
-                    a = center_map.loc[(rid, prev)]
-                    b = center_map.loc[(rid, p)]
-                    split_dist = float(np.hypot(float(a["patch_row"]) - float(b["patch_row"]), float(a["patch_col"]) - float(b["patch_col"])))
-                except KeyError:
-                    split_dist = 0.0
-                split_load[prev] = split_load.get(prev, 0.0) + split_dist
-                split_load[p] = split_load.get(p, 0.0) + split_dist
+                split_load[prev] = split_load.get(prev, 0.0) + jump_dist
+                split_load[p] = split_load.get(p, 0.0) + jump_dist
             prev = p
+            history.append(int(p))
 
         # outgoing entropy per source patch
         out_entropy = {}
@@ -273,7 +338,15 @@ def _read_pupil_feature(root: Path, record_meta: pd.DataFrame, gaze_hits: pd.Dat
     return merged[["record_id", "patch_id", "pupil_workload_elevation"]]
 
 
-def build_labels(root: Path, out_csv: Path, config_path: Path, limit_records: int | None, split_mode: str) -> dict:
+def build_labels(
+    root: Path,
+    out_csv: Path,
+    config_path: Path,
+    limit_records: int | None,
+    split_mode: str,
+    relation_source: str,
+    content_relations_csv: Path | None,
+) -> dict:
     patch_grid = pd.read_csv(root / "processed" / "patch_grid.csv")
     patch_agg = pd.read_csv(root / "processed" / "patch_events_agg.csv")
     long_df = pd.read_csv(
@@ -310,7 +383,17 @@ def build_labels(root: Path, out_csv: Path, config_path: Path, limit_records: in
     long_gaze = long_df[long_df["modality"] == "gaze"].copy()
     long_mouse = long_df[long_df["modality"] == "mouse"].copy()
 
-    trans = _compute_transition_features(long_gaze, patch_centers)
+    content_related_pairs: dict[str, set[tuple[int, int]]] | None = None
+    if relation_source == "content":
+        if content_relations_csv is None:
+            raise ValueError("relation_source=content requires --content-relations-csv")
+        content_related_pairs = _load_content_related_pairs(content_relations_csv)
+    trans = _compute_transition_features(
+        long_gaze,
+        patch_centers,
+        relation_source=relation_source,
+        content_related_pairs=content_related_pairs,
+    )
     early = _compute_early_distractor(long_df)
     mouse_feat = _compute_mouse_features(long_mouse, patch_centers)
     fix_feat = _read_fixation_feature(root, record_meta)
@@ -399,6 +482,8 @@ def build_labels(root: Path, out_csv: Path, config_path: Path, limit_records: in
         "val_families": int((fam["split"] == "val").sum()),
         "test_families": int((fam["split"] == "test").sum()),
         "empirical_target_mode": "behavior_primitives_v2",
+        "revisit_relation_source": relation_source,
+        "content_relations_csv": str(content_relations_csv) if content_relations_csv else None,
         "output_csv": str(out_csv),
         "sha256": digest,
     }
@@ -412,6 +497,17 @@ def main() -> None:
     parser.add_argument("--out-csv", default="/home/faria-ahmed/BadUI/AdSERP/processed/training_labels_patch_load.csv")
     parser.add_argument("--out-summary", default="/home/faria-ahmed/BadUI/AdSERP/processed/training_labels_patch_load.summary.json")
     parser.add_argument("--split-mode", default="template", choices=["template", "pid"], help="Data split strategy. 'template' is protocol-aligned.")
+    parser.add_argument(
+        "--relation-source",
+        default="behavior",
+        choices=["behavior", "content"],
+        help="How to define related patch loops when filtering revisit pressure.",
+    )
+    parser.add_argument(
+        "--content-relations-csv",
+        default="/home/faria-ahmed/BadUI/AdSERP/processed/content_patch_relations.csv",
+        help="CSV with columns: record_id,patch_a,patch_b (used when --relation-source content).",
+    )
     parser.add_argument("--limit-records", type=int, default=0, help="Optional: process first N records for smoke test.")
     args = parser.parse_args()
 
@@ -421,7 +517,16 @@ def main() -> None:
     limit = args.limit_records if args.limit_records > 0 else None
 
     out_csv.parent.mkdir(parents=True, exist_ok=True)
-    summary = build_labels(root, out_csv, Path(args.config), limit, split_mode=args.split_mode)
+    rel_csv = Path(args.content_relations_csv) if args.relation_source == "content" else None
+    summary = build_labels(
+        root,
+        out_csv,
+        Path(args.config),
+        limit,
+        split_mode=args.split_mode,
+        relation_source=args.relation_source,
+        content_relations_csv=rel_csv,
+    )
     out_summary.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
