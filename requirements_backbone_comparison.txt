@@ -1,0 +1,19 @@
+# Requirements for Backbone Comparison Study
+
+# Core ML
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.24.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+
+# Transformers & VLMs
+transformers>=4.40.0
+peft>=0.10.0
+accelerate>=0.28.0
+
+# Image processing
+Pillow>=10.0.0
+
+# Utilities
+tqdm>=4.65.0
